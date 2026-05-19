@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CINEMAX - Filmes e Canais</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: #141414;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 2px solid #e50914;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #e50914;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      flex: 1;
+      margin-left: 50px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: all 0.3s;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    nav button:hover {
+      opacity: 1;
+    }
+
+    nav button.active {
+      color: #e50914;
+      opacity: 1;
+      border-bottom: 3px solid #e50914;
+      padding-bottom: 5px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 8px 16px;
+      transition: 0.3s;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      outline: none;
+      width: 200px;
+      font-size: 14px;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    .search-box input::placeholder {
+      color: #999;
+    }
+
+    .profile-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e50914, #ff6b6b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      background: #1a1a1a;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 0 40px;
+    }
+
+    .tab {
+      background: none;
+      border: none;
+      color: #999;
+      padding: 16px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    .tab:hover {
+      color: #fff;
+    }
+
+    .tab.active {
+      color: #e50914;
+      border-bottom-color: #e50914;
+    }
+
+    /* SECTIONS */
+    .section {
+      display: none;
+      padding: 40px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    /* HERO */
+    .hero {
+      height: 500px;
+      background: linear-gradient(135deg, #e50914 0%, #141414 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 60px;
+      position: relative;
+      margin-bottom: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .hero-emoji {
+      position: absolute;
+      right: 60px;
+      font-size: 200px;
+      opacity: 0.2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 500px;
+    }
+
+    .hero-label {
+      color: #ffd700;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .hero-desc {
+      color: #ddd;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .hero-rating {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      border: none;
+      padding: 12px 32px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    .btn-play {
+      background: #e50914;
+      color: #fff;
+    }
+
+    .btn-play:hover {
+      background: #ff0a16;
+    }
+
+    .btn-info {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-info:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* CATEGORIES */
+    .categories {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .category-btn {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    .category-btn:hover,
+    .category-btn.active {
+      background: #e50914;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #222;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 32px rgba(229, 9, 20, 0.3);
+    }
+
+    .card-poster {
+      height: 200px;
+      background: linear-gradient(135deg, #e50914, #2a2a2a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+    }
+
+    .card-info {
+      padding: 12px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 6px;
+    }
+
+    .card-rating {
+      color: #ffd700;
+      font-size: 10px;
+    }
+
+    /* CHANNEL GRID */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .channel-card {
+      background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .channel-card:hover {
+      transform: translateY(-8px);
+      border-color: #e50914;
+      box-shadow: 0 16px 32px rgba(229, 9, 20, 0.3);
+    }
+
+    .channel-header {
+      height: 160px;
+      background: linear-gradient(135deg, #e50914, #222);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+      border-bottom: 2px solid #e50914;
+    }
+
+    .channel-info {
+      padding: 20px;
+    }
+
+    .channel-name {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .channel-category {
+      font-size: 11px;
+      color: #e50914;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .channel-live {
+      background: rgba(229, 9, 20, 0.1);
+      border: 1px solid rgba(229, 9, 20, 0.3);
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .channel-live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #e50914;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #e50914;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .channel-current {
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .channel-next {
+      font-size: 11px;
+      color: #999;
+      margin-top: 10px;
+    }
+
+    .channel-watch-btn {
+      width: 100%;
+      background: #e50914;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: opacity 0.3s;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    .channel-watch-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #999;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 100;
+      overflow-y: auto;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-player {
+      height: 500px;
+      background: linear-gradient(135deg, #e50914, #000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 120px;
+      position: relative;
+    }
+
+    .play-button {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 3px solid #e50914;
+    }
+
+    .play-button:hover {
+      background: rgba(255,255,255,0.5);
+      transform: scale(1.1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 28px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+
+    .close-btn:hover {
+      background: #e50914;
+    }
+
+    .modal-content {
+      flex: 1;
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .modal-title {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .modal-meta {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: #999;
+    }
+
+    .modal-desc {
+      color: #ccc;
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">▶ CINEMAX</div>
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('filmes')">🎬 FILMES</button>
+      <button class="nav-btn" onclick="switchTab('canais')">📺 CANAIS</button>
+      <button class="nav-btn" onclick="switchTab('novo')">✨ NOVO</button>
+    </nav>
+    <div class="header-right">
+      <div class="search-box">
+        <input type="text" placeholder="Buscar...">
+        <span>🔍</span>
+      </div>
+      <div class="profile-icon">U</div>
+    </div>
+  </header>
+
+  <!-- FILMES -->
+  <div id="filmes" class="section active">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-emoji">🎬</div>
+      <div class="hero-content">
+        <div class="hero-label">⭐ EM DESTAQUE</div>
+        <h1 class="hero-title">Interestelar</h1>
+        <p class="hero-desc">Uma equipe de astronautas viaja por um buraco de minhoca em busca de um novo lar para a humanidade.</p>
+        <div class="hero-rating">
+          <span>⭐ 9.2/10</span>
+          <span>2014</span>
+          <span>2h49m</span>
+        </div>
+        <div class="hero-buttons">
+          <button class="btn btn-play">▶ ASSISTIR</button>
+          <button class="btn btn-info">ℹ INFO</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="categories" id="categories">
+      <button class="category-btn active" onclick="filterMovies('todos')">Tudo</button>
+      <button class="category-btn" onclick="filterMovies('acao')">Ação</button>
+      <button class="category-btn" onclick="filterMovies('drama')">Drama</button>
+      <button class="category-btn" onclick="filterMovies('ficcao')">Ficção</button>
+      <button class="category-btn" onclick="filterMovies('comédia')">Comédia</button>
+      <button class="category-btn" onclick="filterMovies('horror')">Horror</button>
+    </div>
+
+    <!-- MOVIES GRID -->
+    <h2>PRINCIPAIS</h2>
+    <div class="grid" id="moviesGrid">
+      <!-- Filmes gerados por JavaScript -->
+    </div>
+  </div>
+
+  <!-- CANAIS -->
+  <div id="canais" class="section">
+    <h2>CANAIS AO VIVO</h2>
+    <div class="channels-grid" id="channelsGrid">
+      <!-- Canais gerados por JavaScript -->
+    </div>
+  </div>
+
+  <!-- NOVO -->
+  <div id="novo" class="section">
+    <h2>LANÇAMENTOS</h2>
+    <div class="grid" id="newGrid">
+      <!-- Novos gerados por JavaScript -->
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 CINEMAX - Sua plataforma de streaming premium</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-player">
+      <button class="close-btn" onclick="closeModal()">✕</button>
+      <div class="play-button" onclick="playMovie()">▶</div>
+    </div>
+    <div class="modal-content">
+      <h1 class="modal-title" id="modalTitle">Título</h1>
+      <div class="modal-meta" id="modalMeta"></div>
+      <p class="modal-desc" id="modalDesc">Descrição</p>
+      <div class="modal-buttons">
+        <button class="btn btn-play" onclick="playMovie()">▶ ASSISTIR AGORA</button>
+        <button class="btn btn-info" onclick="closeModal()">✕ Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DADOS
+    const movies = [
+      { title: "Interestelar", genre: "ficcao", emoji: "🌌", rating: 9.2, year: 2014, desc: "Uma equipe de astronautas viaja através de um buraco de minhoca em busca de um novo lar para a humanidade. Uma obra-prima de ficção científica." },
+      { title: "O Poderoso Chefão", genre: "drama", emoji: "🎭", rating: 9.0, year: 1972, desc: "A saga épica de uma família mafiosa italiana que tenta manter seu poder e controle enquanto passa de geração para geração. Um clássico do cinema." },
+      { title: "Parasita", genre: "drama", emoji: "🏠", rating: 8.6, year: 2019, desc: "Uma família pobre se infiltra astutamente na vida de uma família rica com consequências inesperadas. Thriller coreano revolucionário." },
+      { title: "Duna", genre: "ficcao", emoji: "🏜️", rating: 8.8, year: 2021, desc: "Um jovem nobre lidera tribos nômades em uma guerra pela sobrevivência em um planeta desértico cheio de perigos." },
+      { title: "Blade Runner", genre: "ficcao", emoji: "🤖", rating: 8.7, year: 2017, desc: "Um caçador de androides descobre um segredo perturbador que pode mergulhar a sociedade no caos total." },
+      { title: "Coringa", genre: "drama", emoji: "🃏", rating: 8.5, year: 2019, desc: "A origem perturbadora e fascinante de um dos vilões mais icônicos da história do cinema." },
+      { title: "Tenet", genre: "acao", emoji: "⏰", rating: 7.8, year: 2020, desc: "Um agente secreto manipula o fluxo do tempo para evitar uma terceira guerra mundial catastrófica." },
+      { title: "Midsommar", genre: "horror", emoji: "☀️", rating: 8.1, year: 2019, desc: "Um grupo de amigos viaja para um festival sueco idílico que esconde rituais perturbadores e sinistros." },
+      { title: "Inception", genre: "ficcao", emoji: "💭", rating: 8.8, year: 2010, desc: "Um ladrão que rouba segredos corporativos de mentes dormindo recebe uma chance de redimição." },
+      { title: "Oppenheimer", genre: "drama", emoji: "💥", rating: 8.5, year: 2023, desc: "A história real do físico que desenvolveu a bomba atômica durante a Segunda Guerra Mundial." },
+      { title: "Barbie", genre: "comédia", emoji: "💗", rating: 7.8, year: 2023, desc: "A boneca mais famosa do mundo ganha vida nesta comédia colorida e divertida." },
+      { title: "Fast X", genre: "acao", emoji: "🚗", rating: 6.8, year: 2023, desc: "Ação, velocidade e aventuras incríveis com os personagens mais queridos da franquia." },
+    ];
+
+    const channels = [
+      { name: "Cinema HD", emoji: "🎬", category: "Filmes", current: "O Poderoso Chefão", next: "Scarface", desc: "Assista aos melhores filmes do cinema em alta definição. Clássicos e lançamentos todos os dias." },
+      { name: "Space Sci", emoji: "🚀", category: "Documentários", current: "Cosmos: Mundos Novos", next: "Viagem ao Espaço", desc: "Explore o universo com os melhores documentários de ficção científica e astronomia." },
+      { name: "Sport Live", emoji: "⚽", category: "Esportes", current: "Brasileirão - AO VIVO", next: "UFC Fight Night", desc: "Acompanhe ao vivo os melhores eventos esportivos do mundo em transmissão ao vivo." },
+      { name: "News 24", emoji: "📡", category: "Notícias", current: "Jornal da Manhã", next: "Análise Política", desc: "Fique informado com as principais notícias do Brasil e do mundo 24 horas por dia." },
+      { name: "Kids Zone", emoji: "🦁", category: "Infantil", current: "Detetive do Bosque", next: "As Aventuras de Mel", desc: "Conteúdo infantil divertido e educativo para as crianças se divertirem com segurança." },
+      { name: "Music TV", emoji: "🎵", category: "Música", current: "Top 50 Clipes", next: "Live Sessions", desc: "Os melhores videoclipes, shows ao vivo e especiais musicais dos artistas mais famosos." },
+      { name: "Geo World", emoji: "🌍", category: "Natureza", current: "Selvas do Mundo", next: "Oceanos Profundos", desc: "Descubra a beleza e os mistérios da natureza com documentários de dar inveja." },
+      { name: "Classic TV", emoji: "📺", category: "Clássicos", current: "Anos Dourados", next: "Retrô Pop", desc: "Reviva os clássicos da televisão com os maiores sucessos de todas as épocas." },
+    ];
+
+    // FUNÇÕES
+    function switchTab(tabName) {
+      // Esconder todas as seções
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.remove('active');
+      });
+      
+      // Mostrar a seção selecionada
+      document.getElementById(tabName).classList.add('active');
+      
+      // Atualizar botões do menu
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    function filterMovies(genre) {
+      const filtered = genre === 'todos' ? movies : movies.filter(m => m.genre === genre);
+      renderMovies(filtered);
+
+      // Atualizar botões
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
+    function renderMovies(moviesToRender) {
+      const grid = document.getElementById('moviesGrid');
+      grid.innerHTML = moviesToRender.map(movie => `
+        <div class="card" onclick="openMovie('${movie.title}', '${movie.emoji}', '${movie.year}', '${movie.rating}', '${movie.desc}')">
+          <div class="card-poster">${movie.emoji}</div>
+          <div class="card-info">
+            <div class="card-title">${movie.title}</div>
+            <div class="card-meta">${movie.year}</div>
+            <div class="card-rating">⭐ ${movie.rating}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderChannels() {
+      const grid = document.getElementById('channelsGrid');
+      grid.innerHTML = channels.map(channel => `
+        <div class="channel-card" onclick="openChannel('${channel.name}', '${channel.emoji}', '${channel.category}', '${channel.current}', '${channel.next}', '${channel.desc}')">
+          <div class="channel-header">${channel.emoji}</div>
+          <div class="channel-info">
+            <div class="channel-name">${channel.name}</div>
+            <div class="channel-category">${channel.category}</div>
+            <div class="channel-live">
+              <div class="channel-live-badge">
+                <span class="live-dot"></span>
+                AO VIVO
+              </div>
+              <div class="channel-current">${channel.current}</div>
+            </div>
+            <div class="channel-next">Próximo: <strong>${channel.next}</strong></div>
+            <button class="channel-watch-btn">▶ ASSISTIR</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderNew() {
+      const grid = document.getElementById('newGrid');
+      const newMovies = movies.slice(-6);
+      grid.innerHTML = newMovies.map(movie => `
+        <div class="card" onclick="openMovie('${movie.title}', '${movie.emoji}', '${movie.year}', '${movie.rating}', '${movie.desc}')">
+          <div class="card-poster">${movie.emoji}</div>
+          <div class="card-info">
+            <div class="card-title">${movie.title}</div>
+            <div class="card-meta">${movie.year}</div>
+            <div class="card-rating">⭐ ${movie.rating}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // MODAL FUNCTIONS
+    function openMovie(title, emoji, year, rating, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMeta').innerHTML = `
+        <span>⭐ ${rating}/10</span>
+        <span>${year}</span>
+        <span>2h 40m</span>
+      `;
+      document.getElementById('modalDesc').textContent = desc;
+      document.querySelector('.modal-player').innerHTML = `
+        <button class="close-btn" onclick="closeModal()">✕</button>
+        <div style="font-size: 120px;">${emoji}</div>
+        <div class="play-button" onclick="playMovie()">▶</div>
+      `;
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function openChannel(name, emoji, category, current, next, desc) {
+      document.getElementById('modalTitle').textContent = name;
+      document.getElementById('modalMeta').innerHTML = `
+        <span>📺 ${category}</span>
+        <span>🔴 AO VIVO</span>
+        <span>${current}</span>
+      `;
+      document.getElementById('modalDesc').textContent = desc;
+      document.querySelector('.modal-player').innerHTML = `
+        <button class="close-btn" onclick="closeModal()">✕</button>
+        <div style="font-size: 120px;">${emoji}</div>
+        <div class="play-button" onclick="playMovie()">▶</div>
+      `;
+      document.getElementById('modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+
+    function playMovie() {
+      alert('🎬 Iniciando reprodução...\n\nEm um app real, o vídeo estaria tocando agora!');
+    }
+
+    // INICIALIZAR
+    renderMovies(movies);
+    renderChannels();
+    renderNew();
+  </script>
+</body>
+</html>
